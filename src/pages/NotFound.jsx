@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Scissors, ArrowLeft } from 'lucide-react';
+import useSeo from '../seo/useSeo';
+import { notFoundSeo } from '../seo/site';
 
-const NotFound = () => (
+const NotFound = () => {
+  useSeo(notFoundSeo());
+  return (
   <div className="flex-1 flex flex-col items-center justify-center text-center px-6 py-24">
     <div className="w-16 h-16 rounded-2xl bg-[#ff4fa3]/15 border border-[#ff4fa3]/30 flex items-center justify-center text-[#ff4fa3] mb-8">
       <Scissors size={32} className="transform -rotate-45" />
@@ -20,6 +24,7 @@ const NotFound = () => (
       </Link>
     </div>
   </div>
-);
+  );
+};
 
 export default NotFound;

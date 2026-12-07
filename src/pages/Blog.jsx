@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Calendar, User, ArrowRight } from 'lucide-react';
 import { blogData } from '../data/blogData';
+import useSeo from '../seo/useSeo';
+import { pageSeo } from '../seo/site';
 
 const Blog = () => {
+  useSeo(pageSeo('/blog'));
   const posts = blogData;
 
   return (

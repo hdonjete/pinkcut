@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import axios from 'axios';
 import CutoutCanvas from '../components/editor/CutoutCanvas';
+import useSeo from '../seo/useSeo';
+import { pageSeo } from '../seo/site';
 
 // Optional: set VITE_BG_API_URL (e.g. http://localhost:5050/remove-bg) to use a
 // backgroundremover server. When it is not set, removal runs in the browser.
@@ -114,6 +116,7 @@ const removeBackground = async (imageFile, onProgress) => {
 
 const Editor = () => {
   const location = useLocation();
+  useSeo(pageSeo('/editor'));
   const [originalUrl, setOriginalUrl] = useState(null);
   const [processedUrl, setProcessedUrl] = useState(null);
   const [imgSize, setImgSize] = useState(null); // natural size of the photo
@@ -332,6 +335,8 @@ const Editor = () => {
 
   return (
     <div className="shrink-0 flex flex-col h-[calc(100vh-64px)] min-h-[560px] overflow-hidden bg-[#0a0a0c]">
+
+      <h1 className="sr-only">Remove the background from an image – free online editor</h1>
 
       {/* MAIN CANVAS AREA */}
       <div className="flex-1 relative flex flex-col overflow-hidden bg-[#0f0f12]">

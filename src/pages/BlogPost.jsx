@@ -2,10 +2,13 @@ import { useParams, Link } from 'react-router-dom';
 import { Calendar, User, ArrowLeft, Scissors, Check, MessageSquare, Share2, Linkedin, Instagram, Facebook } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { blogData } from '../data/blogData';
+import useSeo from '../seo/useSeo';
+import { blogPostSeo, notFoundSeo } from '../seo/site';
 
 const BlogPost = () => {
   const { id } = useParams();
   const post = blogData.find(p => p.id === parseInt(id));
+  useSeo(post ? blogPostSeo(post) : notFoundSeo());
 
   if (!post) {
     return (

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Search, Download, Heart, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import useSeo from '../seo/useSeo';
+import { pageSeo } from '../seo/site';
 
 const categories = ["All", "Social Media", "E-commerce", "Profile Pics", "YouTube", "Marketing"];
 
@@ -17,6 +19,7 @@ const initialTemplates = [
 ];
 
 const Templates = () => {
+  useSeo(pageSeo('/templates'));
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();

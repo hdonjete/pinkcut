@@ -2,10 +2,13 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Shield, FileText, Scale, ArrowLeft, Scissors } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import useSeo from '../seo/useSeo';
+import { pageSeo } from '../seo/site';
 
 const Legal = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  useSeo(pageSeo(pathname === '/privacy' ? '/privacy' : '/terms'));
   // React Router stores the history index; 0 means this is the first page visited
   const goBack = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/'));
 

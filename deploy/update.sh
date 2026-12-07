@@ -15,6 +15,7 @@ npm ci --no-audit --no-fund
 # Build into a new folder, then swap it in, so the live site never has missing files
 rm -rf dist-new
 npx vite build --outDir dist-new --emptyOutDir
+node scripts/seo-build.mjs dist-new   # per-page SEO tags, sitemap.xml, robots.txt
 rm -rf dist-old
 [ -d dist ] && mv dist dist-old
 mv dist-new dist

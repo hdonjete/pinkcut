@@ -1,8 +1,11 @@
 import Hero from '../components/sections/Hero';
 import HowItWorks from '../components/sections/HowItWorks';
 import Features from '../components/sections/Features';
+import useSeo from '../seo/useSeo';
+import { pageSeo } from '../seo/site';
 
 const Home = () => {
+  useSeo(pageSeo('/'));
   return (
     <div className="flex flex-col w-full">
       {/* 
