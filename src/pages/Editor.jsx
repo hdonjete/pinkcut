@@ -102,8 +102,12 @@ const removeBackground = async (imageFile, onProgress) => {
 
   // In-browser removal: the model is downloaded once, then cached by the browser.
   const { removeBackground: imglyRemove } = await import('@imgly/background-removal');
-  return imglyRemove(imageFile, {
-    output: { format: 'image/png' },
+  const run = (device) => imglyRemove(imageFile, {
+    // 'isnet' is the full-precision model: the most accurate edges this library offers.
+    model: 'isnet',
+    // Use the graphics card (WebGPU) when the browser has it; otherwise the library uses the CPU.
+    device,
+    output: { format: 'image/png', quality: 1 },
     progress: (key, current, total) => {
       if (key.startsWith('fetch') && total) {
         onProgress(`Downloading AI model… ${Math.round((current / total) * 100)}%`);
@@ -112,6 +116,13 @@ const removeBackground = async (imageFile, onProgress) => {
       }
     },
   });
+  try {
+    return await run('gpu');
+  } catch (err) {
+    // Some graphics drivers fail at run time; the CPU path always works.
+    console.warn('GPU background removal failed, retrying on CPU', err);
+    return run('cpu');
+  }
 };
 
 const Editor = () => {
