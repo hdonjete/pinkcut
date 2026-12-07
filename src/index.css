@@ -1,0 +1,92 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* 
+  PinkCut AI - Core Design System 
+  Using CSS Variables for easy theming and dark mode integration.
+*/
+:root {
+  /* Core Colors */
+  --color-primary: #ff4fa3;     /* Vibrant Pink */
+  --color-secondary: #ff7ac3;   /* Light Pink */
+  --color-accent: #7b61ff;      /* Modern Purple */
+  --color-bg-dark: #0f0f12;     /* Deep sleek background */
+  --color-bg-light: #ffffff;    /* Pure White for contrast */
+  
+  /* UI Element Backgrounds (Glassmorphism) */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;    /* Zinc 400 */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-[#0f0f12] text-white antialiased selection:bg-[#ff4fa3] selection:text-white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  /* Enhanced Glassmorphism Panel Component */
+  .glass-panel {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-2xl transition-all duration-300;
+  }
+  
+  .glass-panel-hover {
+    @apply hover:bg-white/[0.06] hover:border-white/[0.15] hover:shadow-[0_0_30px_rgba(255,255,255,0.05)];
+  }
+  
+  /* Premium Primary Button with pulse effect */
+  .btn-primary {
+    @apply relative overflow-hidden bg-gradient-to-r from-[#ff4fa3] to-[#ff7ac3] text-white font-medium 
+           hover:shadow-[0_0_25px_rgba(255,79,163,0.5)] transition-all duration-300 active:scale-95;
+  }
+  
+  /* Modern Input Styling */
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 text-white rounded-xl py-3.5 px-4 
+           focus:outline-none focus:border-[#ff4fa3] focus:ring-1 focus:ring-[#ff4fa3] transition-all;
+  }
+
+  /* Fancy Text Gradient for Headlines */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#ff4fa3] via-[#ff7ac3] to-[#7b61ff];
+  }
+}
+
+/* Custom Scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark); 
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1); 
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary); 
+}
+
+/* Custom Animation Utilities */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
