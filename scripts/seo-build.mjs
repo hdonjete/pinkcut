@@ -9,7 +9,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { SITE, PAGES, pageSeo, faqSeo, blogPostSeo, blogPostPath, headTags, absoluteUrl } from '../src/seo/site.js';
+import { SITE, PAGES, pageSeo, faqSeo, blogPostSeo, blogPostPath, notFoundSeo, headTags, absoluteUrl } from '../src/seo/site.js';
 import { blogData } from '../src/data/blogData.js';
 import { faqs } from '../src/data/helpData.js';
 
@@ -40,11 +40,12 @@ const renderHead = (seo) => {
   return lines.map((l) => '    ' + l).join('\n');
 };
 
-const pageFile = (path) => (path === '/' ? 'index.html' : path.slice(1) + '.html');
+const pageFile = (path) => (path === null ? '404.html' : path === '/' ? 'index.html' : path.slice(1) + '.html');
 
 const pages = [
   ...Object.keys(PAGES).map((path) => (path === '/help' ? faqSeo(faqs) : pageSeo(path))),
   ...blogData.map(blogPostSeo),
+  notFoundSeo(), // 404.html: served by Nginx with a real 404 status for unknown URLs
 ];
 
 for (const seo of pages) {
