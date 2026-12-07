@@ -50,3 +50,22 @@ The app then sends images to that URL (`POST`, multipart field `file`) instead o
 | `/help` | Help Center: tutorial and FAQ |
 | `/terms`, `/privacy` | Legal |
 | anything else | 404 page |
+
+## Deploying to a VPS (Ubuntu / Debian)
+
+The site is static: Nginx serves the built `dist/` folder. The scripts in [`deploy/`](deploy/) do everything.
+
+**First time.** On the server, as root:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hdonjete/pinkcut/main/deploy/setup-server.sh -o setup-server.sh
+bash setup-server.sh yourdomain.com   # or with no domain: bash setup-server.sh
+```
+
+This installs Nginx, Git and Node.js, clones this repo to `/var/www/pinkcut`, builds it and configures Nginx. If a domain is given, it also sets up free HTTPS with Let's Encrypt. The domain's DNS **A record** must already point to the server.
+
+**Updates.** After pushing to GitHub, run on the server:
+
+```bash
+bash /var/www/pinkcut/deploy/update.sh
+```
