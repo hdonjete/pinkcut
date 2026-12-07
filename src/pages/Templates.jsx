@@ -50,7 +50,7 @@ const Templates = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight"
         >
-          Stunning <span className="text-gradient">Templates</span>
+          Photo <span className="text-gradient">Templates</span>
         </motion.h1>
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
@@ -58,7 +58,7 @@ const Templates = () => {
           transition={{ delay: 0.1 }}
           className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10"
         >
-          Thousands of curated backgrounds and designs to make your subjects pop. Ready to use in one click.
+          Pick a sample photo to try PinkCut AI, or use one as a starting point for product shots, social posts and profile pictures.
         </motion.p>
 
         {/* SEARCH BAR */}
@@ -73,7 +73,7 @@ const Templates = () => {
             <Search className="text-gray-400 mr-3" />
             <input 
               type="text" 
-              placeholder="Search templates (e.g. 'E-commerce', 'Instagram')" 
+              placeholder="Search templates, e.g. Instagram or Sneaker" 
               className="bg-transparent border-none outline-none text-white w-full text-lg placeholder:text-gray-500"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

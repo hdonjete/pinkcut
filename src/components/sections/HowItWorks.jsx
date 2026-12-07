@@ -7,19 +7,19 @@ const HowItWorks = () => {
       num: "01",
       icon: <Upload size={32} className="text-white" />,
       title: "Upload Image",
-      desc: "Drag & drop your file or browse. We support PNG, JPG, WEBP, and more."
+      desc: "Drag and drop a photo or browse your files. JPG, PNG and WEBP up to 20MB."
     },
     {
       num: "02",
       icon: <Cpu size={32} className="text-white" />,
       title: "AI Processing",
-      desc: "Our advanced neural networks detect the subject and erase the background."
+      desc: "The AI finds the main subject and removes the background automatically."
     },
     {
       num: "03",
       icon: <Download size={32} className="text-white" />,
       title: "Download or Edit",
-      desc: "Save the transparent PNG instantly, or use our editor to add new backgrounds."
+      desc: "Save a transparent PNG right away, or refine the cutout, add a background and resize it."
     }
   ];
 
@@ -36,7 +36,7 @@ const HowItWorks = () => {
             How <span className="text-[#ff4fa3]">PinkCut</span> Works
           </motion.h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Zero clicks. Zero manual tracing. Just perfect cutouts.
+            No manual tracing. Just upload, and download your cutout.
           </p>
         </div>
 

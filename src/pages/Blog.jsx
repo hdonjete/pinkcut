@@ -22,7 +22,7 @@ const Blog = () => {
             <span className="text-gradient">PinkCut</span> Blog
           </h1>
           <p className="text-xl text-gray-400">
-            Learn how to edit photos like a pro, boost your eCommerce sales, and get the most out of AI background removal.
+            Learn how to edit photos like a pro, boost your e-commerce sales, and get the most out of AI background removal.
           </p>
         </div>
 

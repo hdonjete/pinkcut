@@ -418,7 +418,7 @@ const Editor = () => {
                              />
                            ))}
                            <label
-                             title="Custom colour"
+                             title="Custom color"
                              className="relative w-10 h-10 rounded-full border-2 border-white/10 cursor-pointer overflow-hidden transition-transform hover:scale-110"
                              style={{ background: 'conic-gradient(red, yellow, lime, cyan, blue, magenta, red)' }}
                            >
@@ -703,7 +703,7 @@ const Editor = () => {
                     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0f0f12]/80 backdrop-blur-sm">
                       <div className="w-16 h-16 border-4 border-white/10 border-t-[#ff4fa3] rounded-full animate-spin mb-4"></div>
                       <p className="text-[#ff4fa3] font-medium tracking-wide animate-pulse">{progressText}</p>
-                      <p className="text-gray-500 text-sm mt-2 max-w-xs text-center">Our AI models are analyzing the edges perfectly.</p>
+                      <p className="text-gray-500 text-sm mt-2 max-w-xs text-center">The first image takes longer while the AI model loads.</p>
                     </div>
                   )}
                 </motion.div>

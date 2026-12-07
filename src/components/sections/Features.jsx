@@ -1,37 +1,37 @@
 import { motion } from 'framer-motion';
-import { Zap, Shield, Image as ImageIcon, Layers, UploadCloud, Smartphone } from 'lucide-react';
+import { Zap, Shield, Image as ImageIcon, Layers, Eraser, BadgeCheck } from 'lucide-react';
 
 const Features = () => {
   const features = [
     {
       icon: <Zap size={24} className="text-[#ff4fa3]" />,
-      title: 'Lightning Fast',
-      description: 'Get your transparent images in seconds. Our AI model processes standard photos almost instantly.'
+      title: 'Fast',
+      description: 'Get a transparent image in seconds. The AI model downloads once on your first visit, so later photos are even quicker.'
     },
     {
       icon: <Layers size={24} className="text-[#7b61ff]" />,
-      title: 'Unmatched Quality',
-      description: 'Handles complex edges like hair, fur, and delicate objects with pixel-perfect precision.'
+      title: 'Clean Edges',
+      description: 'Handles tricky edges like hair and fur, and gives you soft, natural-looking cutouts.'
     },
     {
-      icon: <UploadCloud size={24} className="text-[#ff7ac3]" />,
-      title: 'Batch Processing',
-      description: 'Coming soon: Upload dozens of images at once and let our AI handle the heavy lifting for you.'
+      icon: <Eraser size={24} className="text-[#ff7ac3]" />,
+      title: 'Refine by Hand',
+      description: 'Erase leftovers or restore missing parts with an adjustable brush. Every stroke can be undone.'
     },
     {
       icon: <ImageIcon size={24} className="text-[#ff4fa3]" />,
-      title: 'Studio Backgrounds',
-      description: 'Replace removed backgrounds with solid colors, gradients, or professional studio settings.'
+      title: 'New Backgrounds',
+      description: 'Add a white, black or custom color background, a drop shadow, and sizes for Instagram, Stories or YouTube.'
     },
     {
       icon: <Shield size={24} className="text-[#7b61ff]" />,
-      title: 'Privacy First',
-      description: 'Your images are processed securely and deleted automatically. We never use your photos for training.'
+      title: 'Private by Design',
+      description: 'Your photos never leave your device. Background removal runs entirely in your browser.'
     },
     {
-      icon: <Smartphone size={24} className="text-[#ff7ac3]" />,
-      title: 'Mobile Ready',
-      description: 'Edit on the go. Our platform is fully optimized to work flawlessly on your smartphone or tablet.'
+      icon: <BadgeCheck size={24} className="text-[#ff7ac3]" />,
+      title: 'Free, No Sign-up',
+      description: 'No account, no watermark and no limits on resolution. Just open the editor and start.'
     }
   ];
 
@@ -48,8 +48,8 @@ const Features = () => {
             viewport={{ once: true }}
             className="text-3xl md:text-5xl font-bold mb-6"
           >
-            Better than the rest. <br />
-            <span className="text-gradient">Built for professionals.</span>
+            Everything you need. <br />
+            <span className="text-gradient">Nothing you don't.</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -58,7 +58,7 @@ const Features = () => {
             transition={{ delay: 0.1 }}
             className="text-gray-400 text-lg"
           >
-            We've trained our models to handle the toughest edges, giving you agency-quality results without the agency price tag.
+            Professional-looking cutouts without professional software, a subscription or an upload.
           </motion.p>
         </div>
 

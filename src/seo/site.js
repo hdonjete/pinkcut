@@ -21,12 +21,12 @@ export const PAGES = {
   '/editor': {
     title: 'Online Background Remover & Photo Editor – PinkCut AI',
     description:
-      'Upload a JPG, PNG or WEBP and get a transparent cutout automatically. Refine edges, change the background colour, resize for social media and download a full-resolution PNG.',
+      'Upload a JPG, PNG or WEBP and get a transparent cutout automatically. Refine edges, change the background color, resize for social media and download a full-resolution PNG.',
   },
   '/templates': {
     title: 'Free Photo Templates for Products & Social Media – PinkCut AI',
     description:
-      'Start from photo templates for e-commerce, Instagram posts, YouTube thumbnails and profile pictures, then remove the background in one click. Free, no sign-up.',
+      'Try PinkCut AI on sample photos for e-commerce, Instagram posts, YouTube thumbnails and profile pictures. Remove the background in one click. Free, no sign-up.',
   },
   '/blog': {
     title: 'Background Removal Guides & Photo Editing Tips – PinkCut AI Blog',
@@ -36,7 +36,7 @@ export const PAGES = {
   '/help': {
     title: 'How to Remove a Background: Tutorial & FAQ – PinkCut AI',
     description:
-      'Step-by-step tutorial and FAQ: remove an image background, refine the cutout, add a background colour or shadow, and download a transparent PNG with PinkCut AI.',
+      'Step-by-step tutorial and FAQ: remove an image background, refine the cutout, add a background color or shadow, and download a transparent PNG with PinkCut AI.',
   },
   '/terms': {
     title: 'Terms of Service – PinkCut AI',
@@ -85,7 +85,7 @@ export const pageSeo = (path, extra = {}) => {
         featureList: [
           'Automatic AI background removal',
           'Manual erase and restore brush',
-          'Background colours, effects and adjustments',
+          'Background colors, effects and adjustments',
           'Canvas sizes for social media',
           'Full-resolution transparent PNG download',
         ],

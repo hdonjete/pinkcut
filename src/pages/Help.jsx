@@ -20,7 +20,7 @@ const steps = [
   {
     Icon: Wand2,
     title: 'Style it',
-    text: 'Pick a background colour (or a custom one), apply an effect, and fine-tune brightness, contrast and saturation in Adjust.',
+    text: 'Pick a background color (or a custom one), apply an effect, and fine-tune brightness, contrast and saturation in Adjust.',
   },
   {
     Icon: Layout,

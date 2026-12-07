@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, UploadCloud, AlertCircle } from 'lucide-react';
+import { Sparkles, UploadCloud, AlertCircle, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useDropzone } from 'react-dropzone';
 
@@ -94,7 +94,7 @@ const Hero = () => {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel mb-6 border-[#ff4fa3]/30 text-sm font-medium text-[#ff7ac3]"
           >
             <Sparkles size={16} />
-            <span>100% Free & Automatic AI</span>
+            <span>100% Free & Automatic</span>
           </motion.div>
           
           <motion.h1 
@@ -112,7 +112,7 @@ const Hero = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-xl md:text-2xl text-gray-300 font-medium mb-12 flex flex-wrap items-center justify-center gap-2"
           >
-            <span>100% Automatically and</span>
+            <span>100% automatic and</span>
             <span className="bg-[#ff4fa3]/20 text-[#ff4fa3] px-3 py-1 rounded-md font-bold text-lg">Free</span>
           </motion.p>
           
@@ -157,23 +157,17 @@ const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.5 }}
-            className="mt-12 flex items-center justify-center gap-4 text-sm text-gray-500 font-medium"
+            className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-400 font-medium"
           >
-            <div className="flex -space-x-2">
-              {[
-                'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=64&h=64',
-                'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=64&h=64',
-                'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=64&h=64',
-                'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=64&h=64'
-              ].map((img, i) => (
-                <img key={i} src={img} alt="User avatar" className="w-8 h-8 rounded-full border-2 border-[#1a1a24] bg-[#3f3f46] object-cover" />
-              ))}
-            </div>
-            <p>Trusted by <span className="text-white">100,000+</span> creators</p>
+            {['No sign-up', 'No watermark', 'Photos stay on your device'].map((item) => (
+              <span key={item} className="flex items-center gap-1.5">
+                <Check size={16} className="text-[#ff4fa3]" />
+                {item}
+              </span>
+            ))}
           </motion.div>
         </div>
 
-        {/* (Right side previously contained the slider, now removed per user request) */}
         
       </div>
     </section>

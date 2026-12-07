@@ -123,7 +123,7 @@ const BlogPost = () => {
           <div className="relative z-10 text-center md:text-left md:flex items-center justify-between gap-8">
             <div>
               <h3 className="text-3xl font-black mb-4">Start Creating for Free!</h3>
-              <p className="text-gray-400 mb-0">Experience the world's most advanced AI background remover today.</p>
+              <p className="text-gray-400 mb-0">Remove a background in seconds. Free, with no sign-up.</p>
             </div>
             <Link to="/editor" className="mt-8 md:mt-0 flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-[#ff4fa3] text-white font-black hover:shadow-[0_0_20px_rgba(255,79,163,0.4)] transition-all group uppercase tracking-widest text-sm">
               <Scissors size={20} className="transform -rotate-45" />
@@ -154,7 +154,7 @@ const BlogPost = () => {
               ))}
             </div>
           </div>
-          <p className="text-xs text-gray-600 font-medium">Produced by TechBox+ for PinkCut AI Studio</p>
+          <p className="text-xs text-gray-600 font-medium">Produced by TechBox+ for PinkCut AI</p>
         </div>
 
       </article>

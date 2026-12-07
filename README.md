@@ -1,6 +1,6 @@
 # PinkCut AI
 
-A web app for removing image backgrounds. Upload a photo, the background is removed automatically, then change the background colour, apply effects and adjustments, and download a PNG.
+A web app for removing image backgrounds. Upload a photo, the background is removed automatically, then change the background color, apply effects and adjustments, and download a PNG.
 
 Built with React 19, Vite, Tailwind CSS and Framer Motion.
 
@@ -34,7 +34,7 @@ The app then sends images to that URL (`POST`, multipart field `file`) instead o
 ## Editor tools
 
 - **Cutout:** an Erase / Restore brush to fix the AI cutout by hand.
-- **Background:** preset or custom colours.
+- **Background:** preset or custom colors.
 - **Effects / Adjust:** grayscale, sepia and blur, plus brightness, contrast and saturation.
 - **Design:** canvas size (Original, 1:1, 4:5, 9:16, 16:9), padding and drop shadow.
 - **Undo / Redo** for every change. **Download HD** exports a full-resolution PNG.
