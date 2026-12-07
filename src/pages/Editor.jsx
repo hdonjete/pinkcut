@@ -116,7 +116,10 @@ const removeBackground = async (imageFile, onProgress) => {
     output: { format: 'image/png', quality: 1 },
     progress: (key, current, total) => {
       if (key.startsWith('fetch') && total) {
-        onProgress(`Downloading AI model… ${Math.round((current / total) * 100)}%`);
+        // After the download, the AI takes a few seconds to start: say so instead of "100%"
+        onProgress(current >= total
+          ? 'Starting the AI… this can take a little while'
+          : `Downloading AI model… ${Math.round((current / total) * 100)}%`);
       } else if (key.startsWith('compute')) {
         onProgress('Removing background…');
       }
