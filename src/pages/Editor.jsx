@@ -102,11 +102,17 @@ const removeBackground = async (imageFile, onProgress) => {
 
   // In-browser removal: the model is downloaded once, then cached by the browser.
   const { removeBackground: imglyRemove } = await import('@imgly/background-removal');
-  const run = (device) => imglyRemove(imageFile, {
-    // 'isnet' is the full-precision model: the most accurate edges this library offers.
-    model: 'isnet',
-    // Use the graphics card (WebGPU) when the browser has it; otherwise the library uses the CPU.
-    device,
+  // CPU only: WebGPU on some devices (e.g. iOS Safari, some graphics drivers) returns a
+  // black image without any error. The CPU is multi-threaded thanks to the COOP/COEP headers.
+  // Phones use the half-precision model, which fits in phone memory; computers use the
+  // full-precision 'isnet' model, the most accurate this library offers.
+  const ua = navigator.userAgent;
+  const isMobile = navigator.userAgentData?.mobile
+    || /Android|iPhone|iPad|iPod|Mobile/i.test(ua)
+    || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  return imglyRemove(imageFile, {
+    model: isMobile ? 'isnet_fp16' : 'isnet',
+    device: 'cpu',
     output: { format: 'image/png', quality: 1 },
     progress: (key, current, total) => {
       if (key.startsWith('fetch') && total) {
@@ -116,13 +122,6 @@ const removeBackground = async (imageFile, onProgress) => {
       }
     },
   });
-  try {
-    return await run('gpu');
-  } catch (err) {
-    // Some graphics drivers fail at run time; the CPU path always works.
-    console.warn('GPU background removal failed, retrying on CPU', err);
-    return run('cpu');
-  }
 };
 
 const Editor = () => {
