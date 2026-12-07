@@ -31,18 +31,6 @@ VITE_BG_API_URL=http://localhost:5050/remove-bg
 
 The app then sends images to that URL (`POST`, multipart field `file`) instead of processing them in the browser. Restart `npm run dev` after changing it.
 
-## Accounts (Supabase)
-
-Login, signup, password reset and Google/GitHub sign-in use [Supabase](https://supabase.com) when it is configured:
-
-1. Create a free Supabase project.
-2. Copy `.env.example` to `.env.local` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (Project Settings → API).
-3. In Supabase → Authentication → URL Configuration, set the **Site URL** to where the app runs (e.g. `http://localhost:5173`). Add `<your site>/editor` and `<your site>/reset-password` to **Redirect URLs**.
-4. Optional: enable the Google and GitHub providers under Authentication → Providers.
-5. Restart `npm run dev`.
-
-**Without these variables the app runs in demo mode.** Accounts are stored only in the browser, with passwords checked against a salted hash. No emails are sent, social login is disabled, and the login pages show a "Demo mode" notice.
-
 ## Editor tools
 
 - **Cutout:** an Erase / Restore brush to fix the AI cutout by hand.
@@ -60,6 +48,5 @@ Login, signup, password reset and Google/GitHub sign-in use [Supabase](https://s
 | `/templates` | Template gallery ("Use Template" opens it in the editor) |
 | `/blog`, `/blog/:id` | Blog |
 | `/help` | Help Center: tutorial and FAQ |
-| `/login`, `/signup`, `/reset-password` | Accounts |
 | `/terms`, `/privacy` | Legal |
 | anything else | 404 page |

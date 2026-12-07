@@ -74,16 +74,16 @@ const Legal = () => {
               <div className="space-y-4">
                 <p>Your privacy is our priority. This section outlines how we handle your data.</p>
                 <h3 className="text-lg font-semibold text-white mt-6">Data Collection</h3>
-                <p>We collect minimal data: your email address for account management and temporary image data for processing. We do not store your original or processed images permanently unless you specifically save them to your account.</p>
+                <p>PinkCut AI has no user accounts and does not collect personal information. Background removal runs entirely in your browser, so your original and edited images are never uploaded to our servers.</p>
                 <h3 className="text-lg font-semibold text-white mt-6">AI Processing</h3>
-                <p>Images processed by our AI are used only for the purpose of removing backgrounds. We do not use your personal photos to train our public models without explicit consent.</p>
+                <p>The AI model is downloaded to your browser and runs on your device. Your photos are used only to remove their background and are never used to train models.</p>
                 <h3 className="text-lg font-semibold text-white mt-6">Cookies</h3>
-                <p>We use essential cookies to maintain your login session and improve site performance.</p>
+                <p>We do not use tracking cookies. Your browser's local storage keeps only small preferences, such as the templates you have liked.</p>
               </div>
             </section>
 
             <footer className="mt-16 pt-8 border-t border-white/5 text-center">
-              <p className="text-sm text-gray-500">Last Updated: March 12, 2026</p>
+              <p className="text-sm text-gray-500">Last Updated: December 7, 2026</p>
               <p className="text-xs text-gray-600 mt-2">© 2026 PinkCut AI. All rights reserved.</p>
             </footer>
 

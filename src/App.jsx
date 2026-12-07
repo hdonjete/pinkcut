@@ -1,21 +1,17 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getInitialUser, onAuthChange, signOut } from './lib/auth';
 
 // Lazy load pages for performance
 const Home = lazy(() => import('./pages/Home'));
 const Editor = lazy(() => import('./pages/Editor'));
 const Blog = lazy(() => import('./pages/Blog'));
 const Templates = lazy(() => import('./pages/Templates'));
-const Login = lazy(() => import('./pages/Login'));
-const Signup = lazy(() => import('./pages/Signup'));
 const Legal = lazy(() => import('./pages/Legal'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const Help = lazy(() => import('./pages/Help'));
 
 const ScrollToTop = () => {
@@ -27,21 +23,12 @@ const ScrollToTop = () => {
 };
 
 function App() {
-  const [user, setUser] = useState(getInitialUser);
-
-  // Keep the navbar in sync with login / logout (Supabase or demo mode)
-  useEffect(() => onAuthChange((nextUser) => setUser(nextUser)), []);
-
-  const logout = () => {
-    signOut().catch((err) => console.error('Logout failed:', err));
-  };
-
   return (
     <Router>
       <ScrollToTop />
       <div className="min-h-screen bg-[#0f0f12] text-white selection:bg-[#ff4fa3] selection:text-white flex flex-col font-sans">
         {/* Global Navigation Bar */}
-        <Navbar user={user} onLogout={logout} />
+        <Navbar />
         
         {/* Main Content Area */}
         <main className="flex-1 flex flex-col relative w-full pt-16"> 
@@ -61,10 +48,7 @@ function App() {
                 <Route path="/templates" element={<Templates />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:id" element={<BlogPost />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/signup" element={<Signup />} />
                 <Route path="/help" element={<Help />} />
-                <Route path="/reset-password" element={<ResetPassword />} />
                 <Route path="/terms" element={<Legal />} />
                 <Route path="/privacy" element={<Legal />} />
                 <Route path="*" element={<NotFound />} />

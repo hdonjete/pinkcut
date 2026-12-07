@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     q: 'Do I need an account?',
-    a: 'No. You can use the Editor without one. An account only keeps you signed in.',
+    a: 'No. There are no accounts. Just open the Editor and start.',
   },
 ];
 

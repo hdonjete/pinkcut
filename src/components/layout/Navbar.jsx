@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Scissors, Menu, X, LogOut, User as UserIcon } from 'lucide-react';
+import { Scissors, Menu, X, ArrowRight } from 'lucide-react';
 
-const Navbar = ({ user, onLogout }) => {
+const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   // The menu remembers the page it was opened on, so it closes itself when the route changes
@@ -58,34 +58,11 @@ const Navbar = ({ user, onLogout }) => {
           ))}
         </nav>
 
-        {/* DESKTOP AUTH - Right */}
-        <div className="hidden md:flex items-center gap-4">
-          {user ? (
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
-                <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#ff4fa3] to-[#7b61ff] flex items-center justify-center text-[10px] font-bold">
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
-                <span className="text-sm font-medium text-gray-200">{user.name}</span>
-              </div>
-              <button 
-                onClick={onLogout}
-                className="p-2 text-gray-400 hover:text-white hover:bg-white/5 rounded-full transition-all"
-                title="Log Out"
-              >
-                <LogOut size={18} />
-              </button>
-            </div>
-          ) : (
-            <>
-              <Link to="/login" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">
-                Log In
-              </Link>
-              <Link to="/signup" className="px-5 py-2.5 text-sm font-medium rounded-full btn-primary">
-                Sign Up
-              </Link>
-            </>
-          )}
+        {/* DESKTOP CTA - Right */}
+        <div className="hidden md:flex items-center">
+          <Link to="/editor" className="px-5 py-2.5 text-sm font-medium rounded-full btn-primary flex items-center gap-2">
+            Open Editor <ArrowRight size={16} />
+          </Link>
         </div>
 
         {/* MOBILE MENU TOGGLE */}
@@ -100,18 +77,6 @@ const Navbar = ({ user, onLogout }) => {
       {/* MOBILE MENU DROPDOWN */}
       {mobileMenuOpen && (
         <div className="md:hidden absolute top-full left-0 right-0 bg-[#0f0f12] border-b border-white/10 glass-panel shadow-2xl py-4 px-6 flex flex-col gap-4 animate-in slide-in-from-top duration-300">
-          {user && (
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#ff4fa3] to-[#7b61ff] flex items-center justify-center text-sm font-bold">
-                {user.name.charAt(0).toUpperCase()}
-              </div>
-              <div className="flex flex-col">
-                <span className="text-sm font-bold text-white">{user.name}</span>
-                <span className="text-xs text-gray-500">{user.email}</span>
-              </div>
-            </div>
-          )}
-          
           {navLinks.map((link) => (
             <Link 
               key={link.name} 
@@ -122,26 +87,9 @@ const Navbar = ({ user, onLogout }) => {
             </Link>
           ))}
           
-          <div className="flex flex-col gap-3 mt-4">
-            {user ? (
-               <button 
-                 onClick={() => { onLogout(); setMobileMenuOpen(false); }}
-                 className="w-full py-3 flex items-center justify-center gap-2 rounded-xl bg-red-500/10 text-red-500 border border-red-500/20 font-medium"
-               >
-                 <LogOut size={18} />
-                 Log Out
-               </button>
-            ) : (
-              <>
-                <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="w-full py-3 block text-center rounded-xl bg-white/5 border border-white/10 font-medium">
-                  Log In
-                </Link>
-                <Link to="/signup" onClick={() => setMobileMenuOpen(false)} className="w-full py-3 block text-center rounded-xl btn-primary font-medium">
-                  Sign Up Free
-                </Link>
-              </>
-            )}
-          </div>
+          <Link to="/editor" onClick={() => setMobileMenuOpen(false)} className="mt-4 w-full py-3 block text-center rounded-xl btn-primary font-medium">
+            Open Editor
+          </Link>
         </div>
       )}
     </header>
