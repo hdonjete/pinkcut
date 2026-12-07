@@ -3,14 +3,10 @@ import { useDropzone } from 'react-dropzone';
 import { UploadCloud, Image as ImageIcon, Wand2, Undo, Redo, Eraser, Settings, Layout, X, AlertCircle, Brush } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
-import axios from 'axios';
 import CutoutCanvas from '../components/editor/CutoutCanvas';
 import useSeo from '../seo/useSeo';
 import { pageSeo } from '../seo/site';
-
-// Optional: set VITE_BG_API_URL (e.g. http://localhost:5050/remove-bg) to use a
-// backgroundremover server. When it is not set, removal runs in the browser.
-const API_URL = import.meta.env.VITE_BG_API_URL;
+import { API_URL, removeBackground, preloadModel } from '../lib/bgRemoval';
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB
 
@@ -90,43 +86,6 @@ const rejectionMessage = (rejections) => {
   return 'That file could not be used. Please try another image.';
 };
 
-const removeBackground = async (imageFile, onProgress) => {
-  if (API_URL) {
-    const formData = new FormData();
-    formData.append('file', imageFile);
-    formData.append('model', 'u2net');
-    formData.append('alpha_matting', 'false'); // Off because it destroys hard-edged logos
-    const response = await axios.post(API_URL, formData, { responseType: 'blob' });
-    return response.data;
-  }
-
-  // In-browser removal: the model is downloaded once, then cached by the browser.
-  const { removeBackground: imglyRemove } = await import('@imgly/background-removal');
-  // CPU only: WebGPU on some devices (e.g. iOS Safari, some graphics drivers) returns a
-  // black image without any error. The CPU is multi-threaded thanks to the COOP/COEP headers.
-  // Phones use the half-precision model, which fits in phone memory; computers use the
-  // full-precision 'isnet' model, the most accurate this library offers.
-  const ua = navigator.userAgent;
-  const isMobile = navigator.userAgentData?.mobile
-    || /Android|iPhone|iPad|iPod|Mobile/i.test(ua)
-    || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  return imglyRemove(imageFile, {
-    model: isMobile ? 'isnet_fp16' : 'isnet',
-    device: 'cpu',
-    output: { format: 'image/png', quality: 1 },
-    progress: (key, current, total) => {
-      if (key.startsWith('fetch') && total) {
-        // After the download, the AI takes a few seconds to start: say so instead of "100%"
-        onProgress(current >= total
-          ? 'Starting the AI… this can take a little while'
-          : `Downloading AI model… ${Math.round((current / total) * 100)}%`);
-      } else if (key.startsWith('compute')) {
-        onProgress('Removing background…');
-      }
-    },
-  });
-};
-
 const Editor = () => {
   const location = useLocation();
   useSeo(pageSeo('/editor'));
@@ -171,6 +130,9 @@ const Editor = () => {
   useEffect(() => () => { if (originalUrl) URL.revokeObjectURL(originalUrl); }, [originalUrl]);
   useEffect(() => () => { if (processedUrl) URL.revokeObjectURL(processedUrl); }, [processedUrl]);
   useEffect(() => () => revokeAll(cutoutUrls), []);
+
+  // Load the AI model as soon as the Editor opens, while the user picks a photo
+  useEffect(() => { preloadModel(); }, []);
 
   // Natural size of the photo (the cutout has the same size)
   useEffect(() => {

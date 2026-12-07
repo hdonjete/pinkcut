@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Sparkles, UploadCloud, AlertCircle, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useDropzone } from 'react-dropzone';
+import { preloadModel } from '../../lib/bgRemoval';
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB
 
@@ -43,7 +44,7 @@ const Hero = () => {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     onDropRejected,
-    onDragEnter: () => setError(null),
+    onDragEnter: () => { setError(null); preloadModel(); },
     accept: {
       'image/jpeg': ['.jpg', '.jpeg'],
       'image/png': ['.png'],
@@ -123,7 +124,7 @@ const Hero = () => {
             className="w-full max-w-lg mt-4"
           >
             <div 
-              {...getRootProps()} 
+              {...getRootProps({ onPointerDown: preloadModel })} 
               className={`bg-[#1a1a24] p-8 md:p-12 rounded-3xl border shadow-2xl flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 relative overflow-hidden group ${
                 isDragActive ? 'border-[#ff4fa3] bg-[#ff4fa3]/10 shadow-[0_0_50px_rgba(255,79,163,0.3)]' : 'border-white/10 hover:border-[#ff4fa3]/50 hover:bg-[#1a1a24]/80'
               }`}
