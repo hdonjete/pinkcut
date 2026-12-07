@@ -96,6 +96,11 @@ if [ -n "$DOMAIN" ]; then
   # www is optional: fall back to the bare domain if www has no DNS record
   if [ -n "$WWW" ]; then
     $CERTBOT -d "$DOMAIN" -d "$WWW" || $CERTBOT -d "$DOMAIN"
+    # One official address for search engines: send www to the bare domain
+    if ! grep -q "send www to the bare domain" "$SITE"; then
+      sed -i "0,/server_name $DOMAIN $WWW;/s||server_name $DOMAIN $WWW;\n\n    # One official address: send www to the bare domain\n    if (\$host = $WWW) {\n        return 301 https://$DOMAIN\$request_uri;\n    }|" "$SITE"
+      nginx -t && systemctl reload nginx
+    fi
   else
     $CERTBOT -d "$DOMAIN"
   fi
