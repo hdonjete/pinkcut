@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { UploadCloud, Image as ImageIcon, Wand2, Undo, Redo, Eraser, Settings, Layout, X, AlertCircle, Brush } from 'lucide-react';
+import { UploadCloud, Image as ImageIcon, Wand2, Undo, Redo, Eraser, Settings, Layout, X, AlertCircle, Brush, Download } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import CutoutCanvas from '../components/editor/CutoutCanvas';
@@ -285,7 +285,7 @@ const Editor = () => {
 
   const toggleMenu = (name) => setActiveMenu(activeMenu === name ? null : name);
   const toolClass = (active) =>
-    `flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${active ? 'text-white bg-white/10' : 'text-gray-400 hover:text-white hover:bg-white/5'}`;
+    `flex items-center gap-2 px-2 sm:px-2.5 lg:px-4 py-2 text-sm font-medium rounded-full transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${active ? 'text-white bg-white/10' : 'text-gray-400 hover:text-white hover:bg-white/5'}`;
   const isAdjusted = edit.brightness !== 100 || edit.contrast !== 100 || edit.saturation !== 100;
   const isDesigned = edit.ratio !== 'original' || edit.padding > 0 || edit.shadow;
   const isCutting = activeMenu === 'cutout' && Boolean(currentImage) && !isProcessing;
@@ -301,12 +301,14 @@ const Editor = () => {
   }
   const previewFilter = artboard ? buildFilter(edit) + shadowFilter(edit, Math.min(artboard.w, artboard.h)) : 'none';
 
+  // x: '-50%' centers the menu under its anchor. It must be set here, because
+  // framer-motion's transform replaces a Tailwind translate class.
   const popoverMotion = {
-    initial: { opacity: 0, y: 10 },
-    animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, scale: 0.95 },
+    initial: { opacity: 0, y: 10, x: '-50%' },
+    animate: { opacity: 1, y: 0, x: '-50%' },
+    exit: { opacity: 0, scale: 0.95, x: '-50%' },
   };
-  const popoverClass = 'absolute top-full left-1/2 -translate-x-1/2 mt-4 bg-[#1a1a24] border border-white/10 rounded-2xl p-4 glass-panel shadow-2xl z-50';
+  const popoverClass = 'absolute top-full left-1/2 mt-3 md:mt-4 max-w-[calc(100vw-2rem)] bg-[#1a1a24] border border-white/10 rounded-2xl p-4 glass-panel shadow-2xl z-50';
 
   return (
     <div className="shrink-0 flex flex-col h-[calc(100vh-64px)] min-h-[560px] overflow-hidden bg-[#0a0a0c]">
@@ -318,16 +320,16 @@ const Editor = () => {
 
         {/* TOP TOOLBAR */}
         {activeTab === 'edit' && (
-          <div className="absolute top-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-5xl px-4 flex justify-center">
-            <div className="flex items-center bg-[#1a1a24] border border-white/10 rounded-full px-2 py-2 glass-panel shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]">
+          <div className="absolute top-3 md:top-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-5xl px-3 md:px-4 flex justify-center">
+            <div className="flex items-center max-w-full bg-[#1a1a24] border border-white/10 rounded-full px-1 md:px-2 py-1.5 md:py-2 glass-panel shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]">
 
                {/* Tool Buttons */}
-               <div className="flex items-center gap-1 px-2 border-r border-white/10">
+               <div className="flex items-center gap-0.5 md:gap-1 px-1 md:px-2 border-r border-white/10">
 
                  {/* CUTOUT */}
-                 <div className="relative">
+                 <div className="md:relative">
                    <button onClick={() => toggleMenu('cutout')} disabled={!processedUrl} className={toolClass(activeMenu === 'cutout' || Boolean(edit.imageUrl))}>
-                     <Eraser size={16} /> <span className="hidden md:inline">Cutout</span>
+                     <Eraser size={16} /> <span className="hidden lg:inline">Cutout</span>
                    </button>
                    <AnimatePresence>
                      {activeMenu === 'cutout' && (
@@ -367,9 +369,9 @@ const Editor = () => {
                  </div>
 
                  {/* BACKGROUND */}
-                 <div className="relative">
+                 <div className="md:relative">
                    <button onClick={() => toggleMenu('background')} className={toolClass(activeMenu === 'background' || edit.bgColor !== 'transparent')}>
-                     <ImageIcon size={16} /> <span className="hidden md:inline">Background</span>
+                     <ImageIcon size={16} /> <span className="hidden lg:inline">Background</span>
                    </button>
                    <AnimatePresence>
                      {activeMenu === 'background' && (
@@ -411,9 +413,9 @@ const Editor = () => {
                  </div>
 
                  {/* EFFECTS */}
-                 <div className="relative">
+                 <div className="md:relative">
                    <button onClick={() => toggleMenu('effects')} className={toolClass(activeMenu === 'effects' || edit.effect !== '')}>
-                     <Wand2 size={16} /> <span className="hidden md:inline">Effects</span>
+                     <Wand2 size={16} /> <span className="hidden lg:inline">Effects</span>
                    </button>
                    <AnimatePresence>
                      {activeMenu === 'effects' && (
@@ -433,9 +435,9 @@ const Editor = () => {
                  </div>
 
                  {/* ADJUST */}
-                 <div className="relative">
+                 <div className="md:relative">
                    <button onClick={() => toggleMenu('adjust')} className={toolClass(activeMenu === 'adjust' || isAdjusted)}>
-                     <Settings size={16} /> <span className="hidden md:inline">Adjust</span>
+                     <Settings size={16} /> <span className="hidden lg:inline">Adjust</span>
                    </button>
                    <AnimatePresence>
                      {activeMenu === 'adjust' && (
@@ -469,9 +471,9 @@ const Editor = () => {
                  </div>
 
                  {/* DESIGN */}
-                 <div className="relative">
+                 <div className="md:relative">
                    <button onClick={() => toggleMenu('design')} className={toolClass(activeMenu === 'design' || isDesigned)}>
-                     <Layout size={16} /> <span className="hidden md:inline">Design</span>
+                     <Layout size={16} /> <span className="hidden lg:inline">Design</span>
                    </button>
                    <AnimatePresence>
                      {activeMenu === 'design' && (
@@ -528,12 +530,12 @@ const Editor = () => {
                </div>
 
                {/* Undo / Redo */}
-               <div className="flex items-center gap-1 px-4 border-r border-white/10">
+               <div className="flex items-center gap-0.5 md:gap-1 px-1 md:px-4 border-r border-white/10">
                  <button
                    onClick={undo}
                    disabled={!canUndo}
                    title="Undo"
-                   className="p-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition-colors disabled:text-gray-600 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+                   className="p-1.5 md:p-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition-colors disabled:text-gray-600 disabled:hover:bg-transparent disabled:cursor-not-allowed"
                  >
                    <Undo size={16} />
                  </button>
@@ -541,20 +543,23 @@ const Editor = () => {
                    onClick={redo}
                    disabled={!canRedo}
                    title="Redo"
-                   className="p-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition-colors disabled:text-gray-600 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+                   className="p-1.5 md:p-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition-colors disabled:text-gray-600 disabled:hover:bg-transparent disabled:cursor-not-allowed"
                  >
                    <Redo size={16} />
                  </button>
                </div>
 
                {/* Download */}
-               <div className="px-2 pl-4">
+               <div className="pl-1.5 pr-0.5 md:px-2 md:pl-4">
                  <button
                    onClick={downloadImage}
                    disabled={!currentImage || isProcessing}
-                   className="btn-primary px-6 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 shadow-[0_0_20px_rgba(255,79,163,0.3)] hover:scale-105 transition-all disabled:opacity-50 disabled:hover:scale-100"
+                   title="Download HD"
+                   aria-label="Download HD"
+                   className="btn-primary p-2.5 sm:px-6 sm:py-2.5 rounded-full text-sm font-bold flex items-center gap-2 whitespace-nowrap shadow-[0_0_20px_rgba(255,79,163,0.3)] hover:scale-105 transition-all disabled:opacity-50 disabled:hover:scale-100"
                  >
-                   Download HD
+                   <Download size={16} className="sm:hidden" />
+                   <span className="hidden sm:inline">Download HD</span>
                  </button>
                </div>
 
