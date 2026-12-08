@@ -10,7 +10,7 @@ export const API_URL = import.meta.env.VITE_BG_API_URL;
 // Phones use the half-precision model, which fits in phone memory; computers use the
 // full-precision 'isnet' model, the most accurate this library offers.
 const ua = typeof navigator === 'undefined' ? '' : navigator.userAgent;
-const isMobile = (typeof navigator !== 'undefined' && navigator.userAgentData?.mobile)
+export const isMobile = (typeof navigator !== 'undefined' && navigator.userAgentData?.mobile)
   || /Android|iPhone|iPad|iPod|Mobile/i.test(ua)
   || (/Macintosh/.test(ua) && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1);
 
@@ -84,4 +84,37 @@ const removeInBrowser = async (imageFile, onProgress) => {
   };
   const { removeBackground: imglyRemove } = await import('@imgly/background-removal');
   return imglyRemove(imageFile, CONFIG);
+};
+
+// Phones: Safari can run out of memory (and show a black page) when it displays
+// full-size 12+ megapixel photos and their cutouts. Shrink photos on phones to at
+// most this many pixels on the longest side; computers keep full resolution.
+const MOBILE_MAX_SIDE = 2560;
+
+export const fitForDevice = async (file) => {
+  if (!isMobile) return file;
+  let bitmapUrl;
+  try {
+    bitmapUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.src = bitmapUrl;
+    await img.decode(); // the browser applies the camera rotation (EXIF)
+    const scale = MOBILE_MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight);
+    if (scale >= 1) return file;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    img.src = '';
+    const type = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, type, 0.92));
+    canvas.width = canvas.height = 0; // free the canvas memory right away (Safari)
+    return blob ? new File([blob], file.name, { type }) : file;
+  } catch {
+    return file; // if anything fails, use the photo as it is
+  } finally {
+    if (bitmapUrl) URL.revokeObjectURL(bitmapUrl);
+  }
 };

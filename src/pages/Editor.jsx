@@ -6,7 +6,7 @@ import { useLocation } from 'react-router-dom';
 import CutoutCanvas from '../components/editor/CutoutCanvas';
 import useSeo from '../seo/useSeo';
 import { pageSeo } from '../seo/site';
-import { removeBackground, preloadModel } from '../lib/bgRemoval';
+import { removeBackground, preloadModel, fitForDevice } from '../lib/bgRemoval';
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB
 
@@ -157,8 +157,10 @@ const Editor = () => {
     stageObserver.current = ro;
   }, []);
 
-  const loadFile = useCallback(async (imageFile) => {
+  const loadFile = useCallback(async (file) => {
     const id = ++requestId.current;
+    const imageFile = await fitForDevice(file); // smaller on phones, to save memory
+    if (id !== requestId.current) return;
     revokeAll(cutoutUrls);
     setOriginalUrl(URL.createObjectURL(imageFile));
     setProcessedUrl(null);
