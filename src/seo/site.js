@@ -10,7 +10,7 @@ export const SITE = {
 };
 
 const DEFAULT_DESCRIPTION =
-  'Remove the background from any photo in seconds, free. PinkCut AI runs in your browser, so your images stay private. Download transparent PNGs in full HD.';
+  'Remove the background from any photo in seconds, free. Photos are never stored, and there is no sign-up or watermark. Download transparent PNGs in full HD.';
 
 // Static pages: path -> title, description
 export const PAGES = {
@@ -45,7 +45,7 @@ export const PAGES = {
   '/privacy': {
     title: 'Privacy Policy – PinkCut AI',
     description:
-      'PinkCut AI has no accounts and removes backgrounds inside your browser, so your photos are never uploaded. Read how we handle data.',
+      'PinkCut AI has no accounts and never stores your photos: they are processed in memory and deleted right away. Read how we handle data.',
   },
 };
 

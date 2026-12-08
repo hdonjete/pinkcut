@@ -160,7 +160,7 @@ const Hero = () => {
             transition={{ duration: 0.5, delay: 0.5 }}
             className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-400 font-medium"
           >
-            {['No sign-up', 'No watermark', 'Photos stay on your device'].map((item) => (
+            {['No sign-up', 'No watermark', 'Photos never stored'].map((item) => (
               <span key={item} className="flex items-center gap-1.5">
                 <Check size={16} className="text-[#ff4fa3]" />
                 {item}

@@ -16,20 +16,20 @@ npm run lint     # ESLint
 
 ## How background removal works
 
-By default, background removal runs **in the browser** with [`@imgly/background-removal`](https://github.com/imgly/background-removal-js). No server is needed:
+1. **Server (production).** The photo is sent to the background removal service in [`server/`](server/), which runs the [BEN3](https://github.com/PramaLLC/BEN3) model with [rembg](https://github.com/danielgatis/rembg) on the VPS CPU (about 20 seconds per photo). Photos are processed in memory and never written to disk or logged. The site finds the service through `VITE_BG_API_URL` (set to `/api/remove-bg` in [`.env.production`](.env.production)); Nginx forwards it to `127.0.0.1:7010`.
+2. **Browser (fallback, and local development).** If the service is not configured, busy (more than 3 photos waiting), too slow, or the photo is over 24 megapixels, the background is removed in the browser with [`@imgly/background-removal`](https://github.com/imgly/background-removal-js). The model is downloaded from IMG.LY's CDN on first use and cached.
 
-- The first image takes longer because the AI model (tens of MB) is downloaded from IMG.LY's CDN. After that the browser caches it.
-- Images never leave the user's computer.
+BEN3 is MIT-licensed; its weights include Meta's DINOv3 encoder, so the [DINOv3 License](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md) also applies.
 
-### Optional: use a backgroundremover server instead
+### The service on the VPS
 
-If you run a [backgroundremover](https://github.com/nadermx/backgroundremover) HTTP server, point the app at it with an environment variable, for example in a `.env.local` file:
+Install or update it as root (needs about 3 GB of free RAM; it is limited to 3.5 GB and 1.5 CPU cores so other sites on the server stay fast):
 
+```bash
+bash /var/www/pinkcut/server/install.sh
 ```
-VITE_BG_API_URL=http://localhost:5050/remove-bg
-```
 
-The app then sends images to that URL (`POST`, multipart field `file`) instead of processing them in the browser. Restart `npm run dev` after changing it.
+`deploy/update.sh` reinstalls it automatically when files in `server/` change. Logs: `journalctl -u pinkcut-ai`. Without the service, the site still works, in-browser only.
 
 ## Editor tools
 

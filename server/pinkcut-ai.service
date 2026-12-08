@@ -1,0 +1,39 @@
+# systemd unit for the background removal service (installed by server/install.sh).
+# The limits keep it from slowing down other sites on the same VPS.
+[Unit]
+Description=PinkCut AI background removal service
+After=network.target
+
+[Service]
+User=pinkcut-ai
+Group=pinkcut-ai
+WorkingDirectory=/opt/pinkcut-ai
+Environment=U2NET_HOME=/opt/pinkcut-ai/models
+Environment=OMP_NUM_THREADS=2
+# Fewer memory pools: stops memory from growing when several photos arrive at once
+Environment=MALLOC_ARENA_MAX=2
+# numba (used by rembg) needs a writable cache folder: /var/cache/pinkcut-ai
+CacheDirectory=pinkcut-ai
+Environment=NUMBA_CACHE_DIR=/var/cache/pinkcut-ai
+ExecStart=/opt/pinkcut-ai/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 7010 --workers 1 --no-access-log
+Restart=always
+RestartSec=5
+
+# Resource limits: at most 3.5 GB of memory and 1.5 CPU cores, lower priority than
+# other services, and the first process Linux stops if memory runs out.
+MemoryMax=3584M
+MemorySwapMax=0
+CPUQuota=150%
+CPUWeight=50
+Nice=10
+OOMScoreAdjust=500
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/opt/pinkcut-ai
+
+[Install]
+WantedBy=multi-user.target

@@ -11,7 +11,7 @@ export const blogData = [
     content: [
       {
         heading: "How AI Background Removal Works",
-        text: "Modern background removers use neural networks trained to separate the main subject of a photo from its background. Instead of spending hours masking by hand, you get a cutout in seconds. PinkCut AI runs this kind of model directly in your browser."
+        text: "Modern background removers use neural networks trained to separate the main subject of a photo from its background. Instead of spending hours masking by hand, you get a cutout in seconds. PinkCut AI runs this kind of model for you, for free."
       },
       {
         heading: "Why Choose an AI Background Remover?",
@@ -25,7 +25,7 @@ export const blogData = [
       },
       {
         heading: "What to Check Before You Choose",
-        text: "Many tools call themselves free but limit the download size or add a watermark. Check for full-resolution downloads, no watermark, no forced sign-up, and where your photos are processed. PinkCut AI is free, adds no watermark and never uploads your images."
+        text: "Many tools call themselves free but limit the download size or add a watermark. Check for full-resolution downloads, no watermark, no forced sign-up, and where your photos are processed. PinkCut AI is free, adds no watermark and never stores your images."
       }
     ]
   },
@@ -161,7 +161,7 @@ export const blogData = [
     content: [
       {
         heading: "1. PinkCut AI: Free and Private",
-        text: "This is our own tool, so we're biased. PinkCut AI removes backgrounds automatically in your browser, for free and without uploading your photos. It's best for quick cutouts, product photos and social media images."
+        text: "This is our own tool, so we're biased. PinkCut AI removes backgrounds automatically, for free, and never stores your photos. It's best for quick cutouts, product photos and social media images."
       },
       {
         heading: "2. Adobe Photoshop: The Professional Standard",

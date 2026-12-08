@@ -6,7 +6,7 @@ const Features = () => {
     {
       icon: <Zap size={24} className="text-[#ff4fa3]" />,
       title: 'Fast',
-      description: 'Get a transparent image in seconds. The AI model downloads once on your first visit, so later photos are even quicker.'
+      description: 'Get a transparent image in about 20 seconds, with nothing to install.'
     },
     {
       icon: <Layers size={24} className="text-[#7b61ff]" />,
@@ -25,8 +25,8 @@ const Features = () => {
     },
     {
       icon: <Shield size={24} className="text-[#7b61ff]" />,
-      title: 'Private by Design',
-      description: 'Your photos never leave your device. Background removal runs entirely in your browser.'
+      title: 'Photos Never Stored',
+      description: 'Your photo is processed in memory and deleted as soon as the cutout is sent back. Nothing is saved or shared.'
     },
     {
       icon: <BadgeCheck size={24} className="text-[#ff7ac3]" />,

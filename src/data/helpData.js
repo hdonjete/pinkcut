@@ -5,12 +5,12 @@ export const faqs = [
     a: 'Yes. Background removal, editing and HD downloads are free.',
   },
   {
-    q: 'Are my images uploaded to a server?',
-    a: 'No. Background removal runs inside your browser, so your photos stay on your device. The AI model itself is downloaded once the first time you use the Editor.',
+    q: 'What happens to my images?',
+    a: 'Your photo is sent over a secure (HTTPS) connection to our server, where the AI removes the background in memory. It is deleted as soon as the cutout is sent back: we never save, share or train on your photos. If our server is busy, the background is removed in your browser instead, and the photo does not leave your device.',
   },
   {
-    q: 'Why is the first image slow?',
-    a: 'On first use your browser downloads the AI model. After that it is cached, and later images are processed much faster.',
+    q: 'How long does it take?',
+    a: 'Usually about 20 seconds per photo. When many people use PinkCut at once, your browser may remove the background itself instead: the first time, it downloads the AI model, which takes longer.',
   },
   {
     q: 'Which file types are supported?',

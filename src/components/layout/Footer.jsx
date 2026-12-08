@@ -54,7 +54,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
-              Free AI background remover that runs in your browser. Upload a photo, get a clean cutout and download it in full HD.
+              Free AI background remover. Upload a photo, get a clean cutout and download it in full HD.
             </p>
             <div className="flex gap-3">
               {socials.map((social) => (

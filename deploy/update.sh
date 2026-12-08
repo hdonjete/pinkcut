@@ -22,3 +22,12 @@ mv dist-new dist
 rm -rf dist-old
 
 echo "Site updated: $(git log -1 --format='%h %s')"
+
+# Background removal service: reinstall only if it is installed and its files changed
+if [ -f /etc/systemd/system/pinkcut-ai.service ]; then
+  if ! cmp -s server/app.py /opt/pinkcut-ai/app.py \
+    || ! cmp -s server/requirements.txt /opt/pinkcut-ai/requirements.txt \
+    || ! cmp -s server/pinkcut-ai.service /etc/systemd/system/pinkcut-ai.service; then
+    bash server/install.sh
+  fi
+fi

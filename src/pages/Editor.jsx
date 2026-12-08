@@ -6,7 +6,7 @@ import { useLocation } from 'react-router-dom';
 import CutoutCanvas from '../components/editor/CutoutCanvas';
 import useSeo from '../seo/useSeo';
 import { pageSeo } from '../seo/site';
-import { API_URL, removeBackground, preloadModel } from '../lib/bgRemoval';
+import { removeBackground, preloadModel } from '../lib/bgRemoval';
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB
 
@@ -179,11 +179,8 @@ const Editor = () => {
     } catch (err) {
       if (id !== requestId.current) return;
       console.error('Background removal failed:', err);
-      setError(
-        API_URL
-          ? 'Could not reach the background removal server. Make sure it is running and try again.'
-          : 'Background removal failed. Check your internet connection (the AI model is downloaded on first use) and try again.'
-      );
+      // The server path already fell back to the browser, so this is a browser failure
+      setError('Background removal failed. Check your internet connection and try again.');
       setActiveTab('upload');
     } finally {
       if (id === requestId.current) setIsProcessing(false);
@@ -683,7 +680,7 @@ const Editor = () => {
                     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0f0f12]/80 backdrop-blur-sm">
                       <div className="w-16 h-16 border-4 border-white/10 border-t-[#ff4fa3] rounded-full animate-spin mb-4"></div>
                       <p className="text-[#ff4fa3] font-medium tracking-wide animate-pulse">{progressText}</p>
-                      <p className="text-gray-500 text-sm mt-2 max-w-xs text-center">The first image takes longer while the AI model loads.</p>
+                      <p className="text-gray-500 text-sm mt-2 max-w-xs text-center">This usually takes about 20 seconds.</p>
                     </div>
                   )}
                 </motion.div>

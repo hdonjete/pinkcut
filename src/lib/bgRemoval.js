@@ -1,7 +1,8 @@
 import axios from 'axios';
 
-// Optional: set VITE_BG_API_URL (e.g. http://localhost:5050/remove-bg) to use a
-// backgroundremover server. When it is not set, removal runs in the browser.
+// VITE_BG_API_URL: the background removal service (server/), e.g. /api/remove-bg.
+// It is tried first; if it is not set, busy, too slow or down, removal runs in the
+// browser instead. Production sets it in .env.production.
 export const API_URL = import.meta.env.VITE_BG_API_URL;
 
 // CPU only: WebGPU on some devices (e.g. iOS Safari, some graphics drivers) returns a
@@ -39,16 +40,38 @@ export const preloadModel = () => {
     });
 };
 
+const removeOnServer = async (imageFile, onProgress) => {
+  const formData = new FormData();
+  formData.append('file', imageFile);
+  const response = await axios.post(API_URL, formData, {
+    responseType: 'blob',
+    timeout: 120000,
+    onUploadProgress: (e) => {
+      if (e.total && e.loaded < e.total) {
+        onProgress(`Uploading… ${Math.round((e.loaded / e.total) * 100)}%`);
+      } else {
+        onProgress('Removing background… this takes about 20 seconds');
+      }
+    },
+  });
+  if (response.data?.type !== 'image/png') throw new Error('Unexpected response from the server');
+  return response.data;
+};
+
 export const removeBackground = async (imageFile, onProgress) => {
   if (API_URL) {
-    const formData = new FormData();
-    formData.append('file', imageFile);
-    formData.append('model', 'u2net');
-    formData.append('alpha_matting', 'false'); // Off because it destroys hard-edged logos
-    const response = await axios.post(API_URL, formData, { responseType: 'blob' });
-    return response.data;
+    try {
+      return await removeOnServer(imageFile, onProgress);
+    } catch (err) {
+      // Busy, too large, offline or timed out: fall back to the in-browser AI
+      console.warn('Server background removal failed, using the browser instead', err);
+      onProgress('Removing background in your browser…');
+    }
   }
+  return removeInBrowser(imageFile, onProgress);
+};
 
+const removeInBrowser = async (imageFile, onProgress) => {
   progressListener = (key, current, total) => {
     if (key.startsWith('fetch') && total) {
       // After the download, the AI takes a few seconds to start: say so instead of "100%"

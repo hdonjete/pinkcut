@@ -1,0 +1,4 @@
+rembg[cpu]==2.0.89
+fastapi
+uvicorn
+python-multipart
