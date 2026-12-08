@@ -16,6 +16,12 @@ npm ci --no-audit --no-fund
 rm -rf dist-new
 npx vite build --outDir dist-new --emptyOutDir
 node scripts/seo-build.mjs dist-new   # per-page SEO tags, sitemap.xml, robots.txt
+# Keep the previous builds' page files for 7 days, so tabs opened before this
+# deploy can still load them (otherwise they would show a blank screen)
+if [ -d dist/assets ]; then
+  cp -rpn dist/assets/. dist-new/assets/
+  find dist-new/assets -type f -mtime +7 -delete
+fi
 rm -rf dist-old
 [ -d dist ] && mv dist dist-old
 mv dist-new dist

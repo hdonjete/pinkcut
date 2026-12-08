@@ -669,7 +669,7 @@ const Editor = () => {
                             style={{ filter: previewFilter }}
                           />
                         ) : (
-                          originalUrl && <img src={originalUrl} alt="Original" className="max-w-full max-h-full object-contain opacity-50 blur-sm" />
+                          originalUrl && <img src={originalUrl} alt="Original" className="max-w-full max-h-full object-contain opacity-40" />
                         )}
                       </div>
                     </div>
@@ -677,7 +677,7 @@ const Editor = () => {
 
                   {/* Processing Spinner / Loading State */}
                   {isProcessing && (
-                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0f0f12]/80 backdrop-blur-sm">
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0f0f12]/70">
                       <div className="w-16 h-16 border-4 border-white/10 border-t-[#ff4fa3] rounded-full animate-spin mb-4"></div>
                       <p className="text-[#ff4fa3] font-medium tracking-wide animate-pulse">{progressText}</p>
                       <p className="text-gray-500 text-sm mt-2 max-w-xs text-center">This usually takes about 20 seconds.</p>
