@@ -78,6 +78,62 @@ const revokeAll = (urlsRef) => {
   urlsRef.current = [];
 };
 
+// iPhone / iPad (iPadOS reports itself as a Mac with touch)
+const isIOS = typeof navigator !== 'undefined'
+  && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+
+// Safari can't make canvases larger than about 16.7 million pixels
+const MAX_EXPORT_PIXELS = 16_000_000;
+
+// Draws the final image (background, padding, canvas size, filters) at full size
+const renderExport = (imageUrl, edit) => new Promise((resolve, reject) => {
+  const img = new Image();
+  img.onload = () => {
+    const natW = img.naturalWidth;
+    const natH = img.naturalHeight;
+    const ratio = aspectRatioOf(edit, { w: natW, h: natH });
+    const inner = 1 - 2 * edit.padding;
+    // Size the output so the subject keeps its full resolution, within Safari's limit
+    let W = Math.max(natW, natH * ratio) / inner;
+    let H = W / ratio;
+    const shrink = Math.min(1, Math.sqrt(MAX_EXPORT_PIXELS / (W * H)));
+    W = Math.round(W * shrink);
+    H = Math.round(H * shrink);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (edit.bgColor !== 'transparent') {
+      ctx.fillStyle = edit.bgColor;
+      ctx.fillRect(0, 0, W, H);
+    }
+    // Fit the subject inside the padded box, centred
+    const scale = Math.min((W * inner) / natW, (H * inner) / natH);
+    const dw = natW * scale;
+    const dh = natH * scale;
+    ctx.filter = buildFilter(edit) + shadowFilter(edit, Math.min(W, H));
+    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    ctx.filter = 'none';
+    canvas.toBlob((blob) => {
+      canvas.width = canvas.height = 0; // free the memory right away (Safari)
+      if (blob) resolve(blob); else reject(new Error('Could not create the image'));
+    }, 'image/png');
+  };
+  img.onerror = () => reject(new Error('Could not load the image'));
+  img.src = imageUrl;
+});
+
+// Starts a normal file download
+const saveWithLink = (url, name) => {
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link); // Firefox needs the link in the page
+  link.click();
+  link.remove();
+};
+
 const rejectionMessage = (rejections) => {
   const code = rejections?.[0]?.errors?.[0]?.code;
   if (code === 'file-too-large') return 'That image is larger than 20MB. Please choose a smaller file.';
@@ -239,47 +295,48 @@ const Editor = () => {
     applyEdit({ imageUrl: url });
   };
 
-  const downloadImage = () => {
-    if (!currentImage) return;
-
-    const img = new Image();
-    img.onload = () => {
-      const natW = img.naturalWidth;
-      const natH = img.naturalHeight;
-      const ratio = aspectRatioOf(edit, { w: natW, h: natH });
-      const inner = 1 - 2 * edit.padding;
-      // Size the output so the subject keeps its full resolution
-      const W = Math.round(Math.max(natW, natH * ratio) / inner);
-      const H = Math.round(W / ratio);
-
-      const canvas = document.createElement('canvas');
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext('2d');
-
-      if (edit.bgColor !== 'transparent') {
-        ctx.fillStyle = edit.bgColor;
-        ctx.fillRect(0, 0, W, H);
+  // The download file is prepared ahead of time, whenever the image or an edit
+  // changes, so tapping Download starts it at once. Safari blocks downloads that
+  // start after waiting for something, and then nothing happens.
+  const [exportFile, setExportFile] = useState(null); // { file, url } or null
+  const exportKey = currentImage ? JSON.stringify([currentImage, edit.bgColor, edit.effect, edit.brightness, edit.contrast, edit.saturation, edit.ratio, edit.padding, edit.shadow]) : '';
+  useEffect(() => {
+    if (!exportKey || isProcessing) return undefined;
+    let cancelled = false;
+    let made = null;
+    const timer = setTimeout(async () => {
+      try {
+        const blob = await renderExport(currentImage, edit);
+        if (cancelled) return;
+        const file = new File([blob], `pinkcut_${Date.now()}.png`, { type: 'image/png' });
+        made = { file, url: URL.createObjectURL(file) };
+        setExportFile(made);
+      } catch (err) {
+        if (!cancelled) console.error('Could not prepare the download', err);
       }
-
-      // Fit the subject inside the padded box, centred
-      const boxW = W * inner;
-      const boxH = H * inner;
-      const scale = Math.min(boxW / natW, boxH / natH);
-      const dw = natW * scale;
-      const dh = natH * scale;
-
-      ctx.filter = buildFilter(edit) + shadowFilter(edit, Math.min(W, H));
-      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-      ctx.filter = 'none';
-
-      const link = document.createElement('a');
-      link.download = `pinkcut_${Date.now()}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      if (made) URL.revokeObjectURL(made.url);
+      setExportFile(null);
     };
-    img.onerror = () => setError('Could not prepare the download. Please try again.');
-    img.src = currentImage;
+    // exportKey covers currentImage and every edit setting the export uses
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [exportKey, isProcessing]);
+
+  const downloadImage = () => {
+    if (!exportFile) return;
+    const { file, url } = exportFile;
+    // iPhone / iPad: the share menu has "Save Image", which puts it in Photos.
+    // (A normal download goes to the Files app, where people don't find it.)
+    if (isIOS && navigator.canShare?.({ files: [file] })) {
+      navigator.share({ files: [file] }).catch((err) => {
+        if (err?.name !== 'AbortError') saveWithLink(url, file.name);
+      });
+      return;
+    }
+    saveWithLink(url, file.name);
   };
 
   const toggleMenu = (name) => setActiveMenu(activeMenu === name ? null : name);
@@ -552,8 +609,8 @@ const Editor = () => {
                <div className="pl-1.5 pr-0.5 md:px-2 md:pl-4">
                  <button
                    onClick={downloadImage}
-                   disabled={!currentImage || isProcessing}
-                   title="Download HD"
+                   disabled={!exportFile || isProcessing}
+                   title={exportFile ? 'Download HD' : 'Preparing download…'}
                    aria-label="Download HD"
                    className="btn-primary p-2.5 sm:px-6 sm:py-2.5 rounded-full text-sm font-bold flex items-center gap-2 whitespace-nowrap shadow-[0_0_20px_rgba(255,79,163,0.3)] hover:scale-105 transition-all disabled:opacity-50 disabled:hover:scale-100"
                  >
